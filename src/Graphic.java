@@ -121,6 +121,87 @@ public class Graphic{
 
         frame.add(hotbar, BorderLayout.NORTH);
 
+
+
+
+
+
+
+
+
+        //Info box on the right
+        JPanel infoBox = new JPanel();
+        infoBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        infoBox.setPreferredSize(new Dimension(125, 0));
+        frame.add(infoBox, BorderLayout.EAST);
+
+
+        //day counter label
+        JPanel dayInfoBox = new JPanel(new GridLayout(0,1,0,5));
+        dayInfoBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        JLabel dayLabel = new JLabel("1");
+        dayInfoBox.add(dayLabel);
+
+
+        //armies info box
+        JPanel armyInfoBox = new JPanel(new GridLayout(0,1,0,5));
+        armyInfoBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        String[] armyCBChoices = {"army1", "army2", "army3", "army4"};
+        JComboBox<String> armyCB = new JComboBox<String>(armyCBChoices);
+        armyCB.setAlignmentX(Component.CENTER_ALIGNMENT);
+        armyInfoBox.add(armyCB);
+        JButton incrArmy = new JButton("+");
+        JButton decrArmy = new JButton("-");
+        armyInfoBox.add(incrArmy);
+        armyInfoBox.add(decrArmy);
+
+
+        //tech info box
+        JPanel techInfoBox = new JPanel(new GridLayout(0,1,0,5));
+        techInfoBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        String[] techCBChoices = {"tech1", "tech2", "tech3", "tech4"};
+        JComboBox<String> techCB = new JComboBox<String>(techCBChoices);
+        techCB.setAlignmentX(Component.CENTER_ALIGNMENT);
+        techInfoBox.add(techCB);
+        JButton incrTech = new JButton("+");
+        techInfoBox.add(incrTech);
+
+
+        //cities info box
+        JPanel cityInfoBox = new JPanel(new GridLayout(0,1,0,5));
+        cityInfoBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+
+        String[] cityCBChoices = {"city1", "city2", "city3", "city4"};
+        JComboBox<String> cityCB = new JComboBox<String>(cityCBChoices);
+        cityCB.setAlignmentX(Component.CENTER_ALIGNMENT);
+        cityInfoBox.add(cityCB);
+        JButton incrCity = new JButton("+");
+        JButton decrCity = new JButton("-");
+        cityInfoBox.add(incrCity);
+        cityInfoBox.add(decrCity);
+
+
+        //Latest news box
+        JPanel newsInfoBox = new JPanel(new GridLayout(0,1,0,5));
+        newsInfoBox.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        JLabel news = new JLabel("news here...");
+        newsInfoBox.add(news);
+        
+
+        infoBox.add(dayInfoBox);
+        infoBox.add(armyInfoBox);
+        infoBox.add(techInfoBox);
+        infoBox.add(cityInfoBox);
+        infoBox.add(newsInfoBox);
+
+
+
+
+
+
+
         //GRID FOR WORLDMAP
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(numRows, numCols)); //swing wants y then x coord
